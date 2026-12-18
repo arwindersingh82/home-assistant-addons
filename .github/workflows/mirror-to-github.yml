@@ -27,7 +27,7 @@ jobs:
       - name: Push to GitHub
         run: |
           cd forgejo-repo
-          git remote add github https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/arwindersingh82/tika-gotenberg-home-assistant-addon.git
+          git remote add github https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/arwindersingh82/home-assistant-addons.git
           git push github main --force
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
