@@ -1,0 +1,33 @@
+name: Mirror from Forgejo to GitHub
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'  # Every 30 minutes
+  workflow_dispatch:  # Manual trigger via GitHub UI
+  repository_dispatch:
+    types: [forgejo-push]  # Triggered by Forgejo webhook
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone from Forgejo
+        uses: actions/checkout@v4
+        with:
+          repository: arnie/home-assistant-addons
+          ssh-key: ${{ secrets.FORGEJO_SSH_KEY }}
+          token: ${{ secrets.FORGEJO_TOKEN }}
+          path: forgejo-repo
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Push to GitHub
+        run: |
+          cd forgejo-repo
+          git remote add github https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/arwindersingh82/tika-gotenberg-home-assistant-addon.git
+          git push github main --force
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
