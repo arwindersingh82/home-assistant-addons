@@ -93,8 +93,7 @@ ENV CHROMIUM_BIN_PATH=/usr/bin/chromium \
     QPDF_BIN_PATH=/usr/bin/qpdf \
     EXIFTOOL_BIN_PATH=/usr/bin/exiftool \
     PDFCPU_BIN_PATH=/usr/bin/pdfcpu \
-    CHROMIUM_DISABLE_SANDBOX=true \
-    CHROMIUM_HYPHEN_DATA_DIR_PATH=/tmp/chromium
+    CHROMIUM_DISABLE_SANDBOX=true
 
 EXPOSE 3000 9998
 
