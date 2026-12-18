@@ -83,6 +83,7 @@ RUN groupadd --gid 1000 gotenberg && \
 COPY --from=pdfcpu-builder /pdfcpu /usr/bin/pdfcpu
 COPY --from=gotenberg-builder /gotenberg /usr/bin/gotenberg
 COPY --from=tika-fetch /tika-server-standard.jar /usr/bin/tika-server-standard.jar
+COPY --from=gotenberg-builder /build/build/chromium-hyphen-data /opt/gotenberg/chromium-hyphen-data
 
 COPY rootfs/ /
 
@@ -93,7 +94,8 @@ ENV CHROMIUM_BIN_PATH=/usr/bin/chromium \
     QPDF_BIN_PATH=/usr/bin/qpdf \
     EXIFTOOL_BIN_PATH=/usr/bin/exiftool \
     PDFCPU_BIN_PATH=/usr/bin/pdfcpu \
-    CHROMIUM_DISABLE_SANDBOX=true
+    CHROMIUM_DISABLE_SANDBOX=true \
+    CHROMIUM_HYPHEN_DATA_DIR_PATH=/opt/gotenberg/chromium-hyphen-data
 
 EXPOSE 3000 9998
 
