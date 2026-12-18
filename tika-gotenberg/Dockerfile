@@ -53,7 +53,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-      ca-certificates curl default-jre-headless libreoffice unoconv qpdf \
+      ca-certificates curl default-jre-headless libreoffice qpdf \
       pdftk-java libimage-exiftool-perl fonts-dejavu fonts-dejavu-extra \
       fonts-liberation fonts-liberation2 fonts-noto-core fonts-noto-ui-core \
       fonts-noto-mono fonts-noto-cjk cabextract gnupg python3 fontconfig \
@@ -69,8 +69,10 @@ RUN curl -fSL -o /tmp/ttf-mscorefonts-installer_3.8.1_all.deb \
 # Noto Color Emoji
 RUN curl -fSL "https://github.com/googlefonts/noto-emoji/raw/${NOTO_COLOR_EMOJI_VERSION}/fonts/NotoColorEmoji.ttf" -o /usr/local/share/fonts/NotoColorEmoji.ttf
 
-# unoconv expects python at /usr/bin/python
-RUN ln -s /usr/bin/python3 /usr/bin/python || true
+# unoconverter (LibreOffice bridge) - unoconv is not packaged on Debian 13
+RUN curl -fSL https://raw.githubusercontent.com/gotenberg/unoconverter/v0.1.1/unoconv -o /usr/bin/unoconverter && \
+    chmod +x /usr/bin/unoconverter && \
+    ln -s /usr/bin/python3 /usr/bin/python || true
 
 # Runtime user for gotenberg
 RUN groupadd --gid 1000 gotenberg && \
@@ -85,7 +87,7 @@ COPY rootfs/ /
 
 ENV CHROMIUM_BIN_PATH=/usr/bin/chromium \
     LIBREOFFICE_BIN_PATH=/usr/lib/libreoffice/program/soffice.bin \
-    UNOCONVERTER_BIN_PATH=/usr/bin/unoconv \
+    UNOCONVERTER_BIN_PATH=/usr/bin/unoconverter \
     PDFTK_BIN_PATH=/usr/bin/pdftk \
     QPDF_BIN_PATH=/usr/bin/qpdf \
     EXIFTOOL_BIN_PATH=/usr/bin/exiftool \
