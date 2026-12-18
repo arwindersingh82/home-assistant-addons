@@ -67,7 +67,7 @@ RUN curl -fSL -o /tmp/ttf-mscorefonts-installer_3.8.1_all.deb \
     rm -f /tmp/ttf-mscorefonts-installer_3.8.1_all.deb && rm -rf /var/lib/apt/lists/*
 
 # Noto Color Emoji
-RUN curl -fSL "https://github.com/googlefonts/noto-emoji/raw/${NOTO_COLOR_EMOJI_VERSION}/fonts/NotoColorEmoji.ttf" -o /usr/local/share/fonts/NotoColorEmoji.ttf
+RUN curl -fSL "https://raw.githubusercontent.com/googlefonts/noto-emoji/${NOTO_COLOR_EMOJI_VERSION}/2D/fonts/NotoColorEmoji.ttf" -o /usr/local/share/fonts/NotoColorEmoji.ttf
 
 # unoconverter (LibreOffice bridge) - unoconv is not packaged on Debian 13
 RUN curl -fSL https://raw.githubusercontent.com/gotenberg/unoconverter/v0.1.1/unoconv -o /usr/bin/unoconverter && \
