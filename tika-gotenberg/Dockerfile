@@ -49,6 +49,7 @@ RUN apt-get update && \
 # Runtime stage - HA base image provides /init, bashio, s6-overlay
 # --------------------------------------------------------------
 FROM ${BUILD_FROM} AS runtime
+ARG NOTO_COLOR_EMOJI_VERSION
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
