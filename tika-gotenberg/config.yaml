@@ -1,6 +1,6 @@
 ---
 name: Tika-Gotenberg
-version: "2.0.4"
+version: "2.1.0"
 slug: tika-gotenberg
 url: https://github.com/arwindersingh82/home-assistant-addons
 init: false
