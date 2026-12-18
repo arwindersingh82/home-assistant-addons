@@ -118,5 +118,4 @@ ENV CHROMIUM_BIN_PATH=/usr/bin/chromium \
 
 EXPOSE 3000 9998
 
-ENTRYPOINT ["/command/s6-rc-init"]
-CMD []
+ENTRYPOINT ["/init"]
